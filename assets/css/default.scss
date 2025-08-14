@@ -728,6 +728,7 @@ body {
     padding: 8px;
     padding-right: 68px;
     border-radius: 100px;
+    @include transition();
     background-color: #fff;
     &:before {
         position: absolute;
@@ -737,7 +738,8 @@ body {
         height: 65px;
         content: '';
         display: block;
-        border-radius: 50%;
+        border-radius: 100px;
+        @include transition();
         background-color: #7757FF;
         background-image: url(/assets/images/ico_inquiry_arrow.png);
         background-repeat: no-repeat;
@@ -745,12 +747,26 @@ body {
         background-size: auto auto;
     }
     span {
+        position: relative;
+        z-index: 1;
         display: inline-block;
         vertical-align: top;
         line-height: 65px;
         color: #7757FF;
         font-weight: bold;
+        @include transition();
         font-size: 22px;
+    }
+    &:hover {
+        text-align: left;
+        padding-left: 30px;
+        &:before {
+            width: 261px;
+            background-position: calc(100% - 20px) 50%;
+        }
+        span {
+            color: #fff;
+        }
     }
     @media(max-width: $md) {
         width: 190px;
@@ -765,6 +781,19 @@ body {
         span {
             font-size: 15px;
             line-height: 45px;
+        }
+        &:hover {
+            text-align: right;
+            &:before {
+                top: 5px;
+                left: 5px;
+                width: 45px;
+                height: 45px;
+                background-position: 50% 50%;
+            }
+            span {
+                color: $kcolor;
+            }
         }
     }
 }

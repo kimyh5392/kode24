@@ -23,11 +23,11 @@ $(document).ready(function(){
 // page header 관련
 setTimeout(function(){
     $('.page-header').addClass('show');
-}, 1000);
+}, 500);
 
 // 순차적 효과
 $(window).on('scroll', function() {
-    $('.solutions, .overview').each(function(index, elem) {
+    $('.solutions, .overview, .effect').each(function(index, elem) {
         if ($(window).scrollTop() > $(elem).offset().top - ($(window).height() / 2)) {
             $(elem).addClass('show');
         }

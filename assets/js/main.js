@@ -1,7 +1,7 @@
 // jumbotron
 setTimeout(function(){
     $('.jumbotron').addClass('show');
-}, 1000);
+}, 500);
 
 // tab 관련
 $(document).on('click','.tab-menu > ul > li > a', function(e){
@@ -38,4 +38,12 @@ var partnersSwiper1 = new Swiper(".partners-swiper", {
       delay: 0,
       disableOnInteraction: false
     },
+});
+
+$(window).on('scroll', function() {
+    $('.effect').each(function(index, elem) {
+        if ($(window).scrollTop() > $(elem).offset().top - ($(window).height() / 2)) {
+            $(elem).addClass('show');
+        }
+    });
 });

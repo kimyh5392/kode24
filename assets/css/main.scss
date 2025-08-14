@@ -310,6 +310,7 @@
 
 /* awards */
 .awards {
+    overflow: hidden;
     padding-bottom: 170px;
     background-image: url(/assets/images/main/bg_award.png);
     background-repeat: no-repeat;
@@ -320,9 +321,13 @@
             position: relative;
             padding-bottom: 40px;
             h3 {
+                position: relative;
+                left: 100%;
+                opacity: 0;
                 font-size: 100px;
                 font-weight: 800;
                 @include acv();
+                @include transition($duration: .9s, $timing: cubic-bezier(0.680, -0.550, 0.265, 1.550));
                 .visible-sm {
                     display: none;
                 }
@@ -330,17 +335,22 @@
             &:after {
                 position: absolute;
                 bottom: 0;
-                left: 0;
-                width: 100%;
+                right: 0;
+                width: 0;
                 height: 1px;
                 content: '';
                 display: block;
+                transform-origin: right;
+                @include transition($delay: .6s, $duration: .6s, $timing: ease-in-out);
                 background: linear-gradient(to right,  #6155f5 0%,#000000 100%);
-
             }
         }
         .section-content {
+            position: relative;
+            top: 40px;
+            opacity: 0;
             margin-top: 70px;
+            @include transition($duration: .3s, $delay: 1.2s);
             .tab-wrap {
                 display: table;
                 width: 100%;
@@ -392,32 +402,40 @@
                     }
                     &.tab-content {
                         .tab-pane {
-                            display: none;
-                            > .sub-list {
+                            visibility: hidden;
+                            overflow: hidden;
+                            height: 0;
+                            .swiper-wrap {
                                 display: table;
                                 width: 100%;
                                 table-layout: fixed;
                                 > div {
                                     display: table-cell;
                                     vertical-align: top;
-                                    &.sub-content {
+                                    &.frame {
                                         width: 40%;
-                                        .sub-pane {
-                                            figure {
-                                                display: block;
-                                                padding: 10px;
-                                                border: 2px solid #fff;
-                                                img {
-                                                    display: block;
-                                                    width: 100%;
+                                        .frame-swiper {
+                                            padding-top: 5px;
+                                            .swiper-slide {
+                                                width: 100% !important;
+                                                padding: 0;
+                                                > figure {
+                                                    border: 2px solid #fff;
+                                                    padding: 10px;
+                                                    img {
+                                                        display: block;
+                                                        width: 100%;
+                                                    }
                                                 }
                                             }
                                         }
                                     }
-                                    &.sub-tab {
+                                    &.swiper-nav {
                                         padding-left: 60px;
-                                        > ul {
-                                            > li {
+                                        .list-swiper {
+                                            padding-top: 5px;
+                                            .swiper-slide {
+                                                height: auto !important;
                                                 > a {
                                                     position: relative;
                                                     display: block;
@@ -454,7 +472,7 @@
                                                         }
                                                     }
                                                 }
-                                                &.active {
+                                                &.swiper-slide-thumb-active {
                                                     > a {
                                                         border-color: $kcolor;
                                                         &:before {
@@ -476,11 +494,29 @@
                                 }
                             }
                             &.active {
-                                display: block;
+                                visibility: visible;
+                                height: auto;
                             }
                         }
                     }
                 }
+            }
+        }
+    }
+    &.show {
+        .container {
+            .section-header {
+                h3 {
+                    left: 0;
+                    opacity: 1;
+                }
+                &:after {
+                    width: 100%;
+                }
+            }
+            .section-content {
+                top: 0;
+                opacity: 1;
             }
         }
     }
@@ -552,35 +588,29 @@
                         &.tab-content {
                             margin-top: 20px;
                             .tab-pane {
-                                > .sub-list {
+                                .swiper-wrap {
                                     display: block;
                                     > div {
                                         display: block;
                                         width: 100% !important;
-                                        &.sub-content {
-                                            
-                                            .sub-pane {
-                                                figure {
-                                                    
-                                                }
-                                            }
-                                        }
-                                        &.sub-tab {
+                                        &.swiper-nav {
                                             margin-top: 50px;
                                             padding-left: 0;
-                                            > ul {
-                                                > li {
-                                                    > a {
-                                                        padding: 15px 20px;
-                                                        > dl {
-                                                            > dt {
-                                                                font-size: 23px;
-                                                                line-height: 30px;
-                                                            }
-                                                            > dd {
-                                                                font-size: 12px;
-                                                                line-height: 16px;
-                                                                margin-top: 5px;
+                                            .list-swiper {
+                                                .swiper-wrapper {
+                                                    .swiper-slide {
+                                                        > a {
+                                                            padding: 15px 20px;
+                                                            > dl {
+                                                                > dt {
+                                                                    font-size: 23px;
+                                                                    line-height: 30px;
+                                                                }
+                                                                > dd {
+                                                                    font-size: 12px;
+                                                                    line-height: 16px;
+                                                                    margin-top: 5px;
+                                                                }
                                                             }
                                                         }
                                                     }
@@ -598,34 +628,22 @@
     }
 }
 
-.awards-content {
-    .awards-pane {
-        display: none;
-        &.active {
-            display: block;
-        }
-    }
-}
-.certificate-content {
-    .certificate-pane {
-        display: none;
-        &.active {
-            display: block;
-        }
-    }
-}
-
 /* project-review */
 .project-review {
+    overflow: hidden;
     padding: 120px 0 100px;
     .container {
         .section-header {
             position: relative;
             padding-bottom: 40px;
             h3 {
+                position: relative;
+                left: 100%;
+                opacity: 0;
                 font-size: 100px;
                 font-weight: 800;
                 @include acv();
+                @include transition($duration: .9s, $timing: cubic-bezier(0.680, -0.550, 0.265, 1.550));
                 .visible-sm {
                     display: none;
                 }
@@ -633,13 +651,14 @@
             &:after {
                 position: absolute;
                 bottom: 0;
-                left: 0;
-                width: 100%;
+                right: 0;
+                width: 0;
                 height: 1px;
                 content: '';
                 display: block;
+                transform-origin: right;
+                @include transition($delay: .6s, $duration: .6s, $timing: ease-in-out);
                 background: linear-gradient(to right,  #6155f5 0%,#000000 100%);
-
             }
         }
         .section-content {
@@ -648,13 +667,18 @@
             table-layout: fixed;
             margin-top: 70px;
             > article {
+                position: relative;
+                left: 40px;
+                opacity: 0;
                 display: table-cell;
                 vertical-align: top;
                 &:first-child {
                     padding-right: 45px;
+                    @include transition($duration: .3s, $delay: 1.2s);
                 }
                 &:last-child {
                     padding-left: 45px;
+                    @include transition($duration: .3s, $delay: 1.4s);
                 }
                 .article-header {
                     position: relative;
@@ -687,48 +711,53 @@
                 }
                 &.live {
                     .article-content {
-                        padding-top: 47px;
-                        > ul {
-                            > li {
-                                border-bottom: 1px solid #999;
-                                > a {
-                                    display: block;
-                                    padding: 27.58px 0;
-                                    b {
-                                        display: block;
-                                        font-size: 19px;
-                                        font-weight: 700;
-                                        line-height: 24.035px;
-                                        overflow: hidden;
-                                        white-space: nowrap;
-                                        text-overflow: ellipsis;
-                                        
-                                    }
-                                    .info {
-                                        font-size: 0;
-                                        margin-top: 12px;
-                                        > li {
-                                            display: inline-block;
-                                            vertical-align: top;
-                                            font-size: 14px;
-                                            color: #999;
-                                            font-weight: 400;
-                                            line-height: 17.71px;
-                                            &:after {
-                                                position: relative;
-                                                top: -1px;
-                                                display: inline-block;
-                                                vertical-align: middle;
-                                                width: 5px;
-                                                height: 5px;
-                                                content: '';
-                                                margin: 0 10px;
-                                                border-radius: 50%;
-                                                background-color: #999;
+                        padding-top: 20px;
+                        .live-slider {
+                            .slick-list {
+                                .slick-track {
+                                    .slick-slide {
+                                        border: 0;
+                                        border-bottom: 1px solid #999;
+                                        > a {
+                                            display: block;
+                                            padding: 29.5px 0;
+                                            b {
+                                                display: block;
+                                                font-size: 19px;
+                                                font-weight: 700;
+                                                line-height: 24.035px;
+                                                overflow: hidden;
+                                                white-space: nowrap;
+                                                text-overflow: ellipsis;
+
                                             }
-                                            &:last-child {
-                                                &:after {
-                                                    display: none;
+                                            .info {
+                                                font-size: 0;
+                                                margin-top: 12px;
+                                                > li {
+                                                    display: inline-block;
+                                                    vertical-align: top;
+                                                    font-size: 14px;
+                                                    color: #999;
+                                                    font-weight: 400;
+                                                    line-height: 17.71px;
+                                                    &:after {
+                                                        position: relative;
+                                                        top: -1px;
+                                                        display: inline-block;
+                                                        vertical-align: middle;
+                                                        width: 5px;
+                                                        height: 5px;
+                                                        content: '';
+                                                        margin: 0 10px;
+                                                        border-radius: 50%;
+                                                        background-color: #999;
+                                                    }
+                                                    &:last-child {
+                                                        &:after {
+                                                            display: none;
+                                                        }
+                                                    }
                                                 }
                                             }
                                         }
@@ -740,78 +769,102 @@
                 }
                 &.review {
                     .article-content {
-                        padding-top: 19px;
-                        > ul {
-                            > li {
-                                > a {
-                                    position: relative;
-                                    display: block;
-                                    height: 214px;
-                                    padding: 30px;
-                                    border-radius: 20px;
-                                    background: rgba(255, 255, 255, 0.10);
-                                    backdrop-filter: blur(12.600000381469727px);
-                                    b {
-                                        display: block;
-                                        font-size: 23px;
-                                        color: $kcolor;
-                                        font-weight: 800;
-                                        line-height: 29.095px;
-                                    }
-                                    p {
-                                        font-size: 13px;
-                                        font-weight: 400;
-                                        line-height: 19.994px;
-                                        letter-spacing: -.5px;
-                                        margin-top: 13px;
-                                    }
-                                    .info {
-                                        position: absolute;
-                                        bottom: 30px;
-                                        left: 30px;
-                                        font-size: 0;
-                                        margin-top: 12px;
-                                        > li {
-                                            display: inline-block;
-                                            vertical-align: top;
-                                            font-size: 14px;
-                                            color: #999;
-                                            font-weight: 400;
-                                            line-height: 17.71px;
-                                            &:after {
-                                                position: relative;
-                                                top: -1px;
-                                                display: inline-block;
-                                                vertical-align: middle;
-                                                width: 5px;
-                                                height: 5px;
-                                                content: '';
-                                                margin: 0 10px;
-                                                border-radius: 50%;
-                                                background-color: #999;
+                        padding-top: 20px;
+                        .review-slider {
+                            .slick-list {
+                                .slick-track {
+                                    .slick-slide {
+                                        border: 0;
+                                        > a {
+                                            position: relative;
+                                            display: block;
+                                            height: 214px;
+                                            padding: 30px;
+                                            border-radius: 20px;
+                                            background: rgba(255, 255, 255, 0.10);
+                                            backdrop-filter: blur(12.600000381469727px);
+                                            b {
+                                                display: block;
+                                                font-size: 23px;
+                                                color: $kcolor;
+                                                font-weight: 800;
+                                                line-height: 29.095px;
                                             }
-                                            &:last-child {
-                                                &:after {
-                                                    display: none;
+                                            p {
+                                                font-size: 13px;
+                                                font-weight: 400;
+                                                line-height: 19.994px;
+                                                letter-spacing: -.5px;
+                                                margin-top: 13px;
+                                            }
+                                            .info {
+                                                position: absolute;
+                                                bottom: 30px;
+                                                left: 30px;
+                                                font-size: 0;
+                                                margin-top: 12px;
+                                                > li {
+                                                    display: inline-block;
+                                                    vertical-align: top;
+                                                    font-size: 14px;
+                                                    color: #999;
+                                                    font-weight: 400;
+                                                    line-height: 17.71px;
+                                                    &:after {
+                                                        position: relative;
+                                                        top: -1px;
+                                                        display: inline-block;
+                                                        vertical-align: middle;
+                                                        width: 5px;
+                                                        height: 5px;
+                                                        content: '';
+                                                        margin: 0 10px;
+                                                        border-radius: 50%;
+                                                        background-color: #999;
+                                                    }
+                                                    &:last-child {
+                                                        &:after {
+                                                            display: none;
+                                                        }
+                                                    }
                                                 }
                                             }
+                                            .writer {
+                                                position: absolute;
+                                                bottom: 30px;
+                                                right: 30px;
+                                                font-size: 14px;
+                                                font-weight: 400;
+                                                letter-spacing: -0.28px;
+                                            }
+                                        }
+                                        & ~ .slick-slide {
+                                            margin-top: 21px;
                                         }
                                     }
-                                    .writer {
-                                        position: absolute;
-                                        bottom: 30px;
-                                        right: 30px;
-                                        font-size: 14px;
-                                        font-weight: 400;
-                                        letter-spacing: -0.28px;
-                                    }
-                                }
-                                & ~ li {
-                                    margin-top: 23px;
                                 }
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+    &.show {
+        .container {
+            .section-header {
+                h3 {
+                    left: 0;
+                    opacity: 1;
+                }
+                &:after {
+                    width: 100%;
+                }
+            }
+            .section-content {
+                > article {
+                    opacity: 1;
+                    left: 0;
                 }
             }
         }
@@ -861,17 +914,21 @@
                     &.live {
                         .article-content {
                             padding-top: 0;
-                            > ul {
-                                > li {
-                                    > a {
-                                        padding: 20px 0;
-                                        b {
-                                            font-size: 15px;
-                                        }
-                                        .info {
-                                            margin-top: 10px;
-                                            > li {
-                                                font-size: 11px;
+                            .live-slider {
+                                .slick-list {
+                                    .slick-track {
+                                        .slick-slide {
+                                            > a {
+                                                padding: 20px 0;
+                                                b {
+                                                    font-size: 15px;
+                                                }
+                                                .info {
+                                                    margin-top: 10px;
+                                                    > li {
+                                                        font-size: 11px;
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -882,30 +939,34 @@
                     &.review {
                         .article-content {
                             padding-top: 20px;
-                            > ul {
-                                > li {
-                                    > a {
-                                        height: auto;
-                                        b {
-                                            font-size: 19px;
-                                            line-height: 1;
-                                        }
-                                        p {
-                                            font-size: 10px;
-                                            line-height: 15px;
-                                            letter-spacing: -0.2px;
-                                            margin-top: 10px;
-                                        }
-                                        .info {
-                                            position: static;
-                                            margin-top: 20px;
-                                            margin-top: 10px;
-                                            > li {
-                                                font-size: 11px;
+                            .review-slider {
+                                .slick-list {
+                                    .slick-track {
+                                        .slick-slide {
+                                            > a {
+                                                height: auto;
+                                                b {
+                                                    font-size: 19px;
+                                                    line-height: 1;
+                                                }
+                                                p {
+                                                    font-size: 10px;
+                                                    line-height: 15px;
+                                                    letter-spacing: -0.2px;
+                                                    margin-top: 10px;
+                                                }
+                                                .info {
+                                                    position: static;
+                                                    margin-top: 20px;
+                                                    margin-top: 10px;
+                                                    > li {
+                                                        font-size: 11px;
+                                                    }
+                                                }
+                                                .writer {
+                                                    font-size: 11px;
+                                                }
                                             }
-                                        }
-                                        .writer {
-                                            font-size: 11px;
                                         }
                                     }
                                 }
@@ -960,9 +1021,13 @@
         .section-header {
             padding-bottom: 70px;
             h3 {
+                position: relative;
+                left: 100%;
+                opacity: 0;
                 font-size: 100px;
                 font-weight: 800;
                 @include acv();
+                @include transition($duration: .9s, $timing: cubic-bezier(0.680, -0.550, 0.265, 1.550));
                 .visible-sm {
                     display: none;
                 }
@@ -989,6 +1054,9 @@
                             clear: left;
                         }
                         > li {
+                            position: relative;
+                            top: 40px;
+                            opacity: 0;
                             float: left;
                             width: 33.3333333333%;
                             padding: 0 15px;
@@ -1071,6 +1139,24 @@
                             &:nth-of-type(3) ~ li {
                                 margin-top: 40px;
                             }
+                            &:nth-of-type(1) {
+                                @include transition($duration: .3s, $delay: 1.2s);
+                            }
+                            &:nth-of-type(2) {
+                                @include transition($duration: .3s, $delay: 1.3s);
+                            }
+                            &:nth-of-type(3) {
+                                @include transition($duration: .3s, $delay: 1.4s);
+                            }
+                            &:nth-of-type(4) {
+                                @include transition($duration: .3s, $delay: 1.5s);
+                            }
+                            &:nth-of-type(5) {
+                                @include transition($duration: .3s, $delay: 1.6s);
+                            }
+                            &:nth-of-type(6) {
+                                @include transition($duration: .3s, $delay: 1.7s);
+                            }
                         }
                     }
                 }
@@ -1091,10 +1177,13 @@
                     }
                     a {
                         position: relative;
+                        top: 40px;
+                        opacity: 0;
                         display: block;
                         height: 100%;
                         padding: 45px 40px;
                         border-radius: 20px;
+                        @include transition($duration: .3s, $delay: 1.8s);
                         background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(119, 87, 255, 0.10) 100%);
                         backdrop-filter: blur(12.600000381469727px);
                         background-color: rgba(255, 255, 255, 0.10);
@@ -1148,6 +1237,34 @@
                             filter: brightness(1.5);
                             mask-clip: padding-box, border-box;
                             mask-composite: intersect;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &.show {
+        .container {
+            .section-header {
+                h3 {
+                    left: 0;
+                    opacity: 1;
+                }
+            }
+            .section-content {
+                > div {
+                    &.first {
+                        > ul {
+                            > li {
+                                opacity: 1;
+                                top: 0;
+                            }
+                        }
+                    }
+                    &.second {
+                        > a {
+                            opacity: 1;
+                            top: 0;
                         }
                     }
                 }
@@ -1351,21 +1468,33 @@
         .summary {
             padding: 100px 0;
             h3 {
+                position: relative;
+                left: 100%;
+                opacity: 0;
                 font-size: 50px;
                 font-weight: 400;
                 line-height: 63.251px;
+                @include transition($duration: .9s, $timing: cubic-bezier(0.680, -0.550, 0.265, 1.550));
                 b {
                     font-weight: 800;
                 }
             }
             small {
+                position: relative;
+                top: 40px;
+                opacity: 0;
                 display: block;
                 font-size: 25px;
                 font-weight: 400;
                 margin-top: 10px;
+                @include transition($duration: .3s, $delay: 1.3s);
             }
             .btn-area {
+                position: relative;
+                top: 40px;
+                opacity: 0;
                 margin-top: 20px;
+                @include transition($duration: .3s, $delay: 1.4s);
             }
         }
         figure {
@@ -1377,6 +1506,24 @@
             img {
                 display: block;
                 max-width: 100%;
+            }
+        }
+    }
+    &.show {
+        .container {
+            .summary {
+                h3 {
+                    left: 0;
+                    opacity: 1;
+                }
+                small {
+                    top: 0;
+                    opacity: 1;
+                }
+                .btn-area {
+                    top: 0;
+                    opacity: 1;
+                }
             }
         }
     }
@@ -1405,43 +1552,26 @@
     }
 }
 
-.swiper-wrapper {
-    transition-timing-function: linear !important;
-}
-.swiper-slide {
-    width: auto !important;
-    padding: 0 15px;
-    > a {
-        display: block;
-        img {
-            display: block;
-            width: auto;
-            height: 135px;
-        }
-    }
-    @media(max-width: $md) {
-        padding: 0 7px;
-        > a {
-            img {
-                height: 70px;
-            }
-        }
-    }
-}
-
 /* partners */
 .partners {
     padding: 160px 0;
     .section-header {
         padding-bottom: 100px;
         h3 {
+            position: relative;
+            left: 100%;
+            opacity: 0;
             font-size: 100px;
             font-weight: 800;
             @include acv();
+            @include transition($duration: .9s, $timing: cubic-bezier(0.680, -0.550, 0.265, 1.550));
         }
     }
     .section-content {
         position: relative;
+        top: 40px;
+        opacity: 0;
+        @include transition($duration: .3s, $delay: 1.3s);
         &:before {
             position: absolute;
             top: 0;
@@ -1462,6 +1592,41 @@
                     margin-top: 50px;
                 }
             }
+        }
+        .swiper-wrapper {
+            transition-timing-function: linear !important;
+        }
+        .swiper-slide {
+            width: auto !important;
+            padding: 0 15px;
+            > a {
+                display: block;
+                img {
+                    display: block;
+                    width: auto;
+                    height: 135px;
+                }
+            }
+            @media(max-width: $md) {
+                padding: 0 7px;
+                > a {
+                    img {
+                        height: 70px;
+                    }
+                }
+            }
+        }
+    }
+    &.show {
+        .section-header {
+            h3 {
+                left: 0;
+                opacity: 1;
+            }
+        }
+        .section-content {
+            top: 0;
+            opacity: 1;
         }
     }
     @media(max-width: 1430px) {
